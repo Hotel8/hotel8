@@ -83,7 +83,7 @@ seconds.
 | `hotel8:loyalty` | hotel8-loyalty | `loyalty` (6 + 2) | Rewards program: members, tiers, points ledger, redemption catalog, POS redemption |
 
 Every service: `sentin8-shell` boot (PQ-TLS in-process, capped pool, Shield
-hot-reload, outbox relay, audit pusher), RFW admin surface
+hot-reload, outbox relay, audit pusher), SDUI admin surface
 (`/v1/admin/ui/{page}`), BFF proxy routes, and a per-service PostgreSQL-18
 OAuth role (`hotel8_{svc}_service`) in the shared `hotel8` database.
 

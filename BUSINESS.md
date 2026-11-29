@@ -18,7 +18,7 @@
   and channel availability live in one tenant-isolated model with one
   identity plane and one event stream, not five vendor systems stitched
   nightly.
-- Give the operator an admin console (Dash-rendered RFW pages) and staff/guest
+- Give the operator an admin console (Dash-rendered SDUI pages) and staff/guest
   apps that share the same authorized domain model - no per-app copies of
   business rules.
 
@@ -68,7 +68,7 @@
 | Compliance | Corporate policy | Rate caps, advance-booking limits and approved properties enforced at search time; company credit methods surface only when approved (post-pay / bill-to-company) |
 | Security | Sensitive operations | Void/discount/EOD/check-out style operations re-authenticate (fresh password) before executing |
 | Operations | Night audit | One atomic EOD: folio roll-up, housekeeping reset, inventory roll, no-show processing |
-| Admin | Console | 14 PMS RFW pages (live data + submit), plus per-service admin pages incl. policy studio (Shield sets, relations, attributes) |
+| Admin | Console | 14 PMS SDUI pages (live data + submit), plus per-service admin pages incl. policy studio (Shield sets, relations, attributes) |
 
 ## 4. Business Events
 
@@ -118,7 +118,7 @@ consumers.
 | Travel manager | eCorpBooking | Roster, credit methods, booking oversight across the company |
 | Front-desk agent | ePMS, eKiosk | Check-in walk-ups, room moves, folio settlement, EOD |
 | F&B staff | ePOS | Open tables, routes orders to stations, settle incl. room charge |
-| Revenue manager | Dash (RFW admin) | Rates, package/upsell rules, channel mappings, loyalty catalog |
+| Revenue manager | Dash (SDUI admin) | Rates, package/upsell rules, channel mappings, loyalty catalog |
 | Hotel sales | Dash - PMS Corporate admin page | Approve credit methods, bind company users, link negotiated rates |
 | IT operator | Sentin8 platform tools | Enroll vertical, monitor captain fleet, replay DLQ |
 

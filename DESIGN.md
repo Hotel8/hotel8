@@ -30,7 +30,7 @@ Flutter apps. hotel8's crates (`crates/{svc}/{client,contracts}` and the
 | Card capture & double-entry settlement | Bill8:Payments / Bill8:Ledger (via platform `sentin8` facade clients) |
 | Email transport | Sentin8:Post |
 | Scheduling / workflows / WASM hooks | Sentin8:Cron / Sentin8:Flow / Sentin8:Func |
-| Ingress TLS, admin rendering | Sentin8:Proxy (SNI) / Sentin8:Dash (RFW host) |
+| Ingress TLS, admin rendering | Sentin8:Proxy (SNI) / Sentin8:Dash (SDUI host) |
 
 ### System context
 
@@ -144,7 +144,7 @@ sequenceDiagram
 ### Runtime-registered vertical surface
 
 `vertical-registry.json` lists the six `service_type`s and six app slugs;
-`sentin8-cli vertical enroll` provisions admin scopes, RFW admin pages,
+`sentin8-cli vertical enroll` provisions admin scopes, SDUI admin pages,
 M2M scope grants, Shield scope-mirror policy sets, error codes and the
 captain catalog entries - nothing vertical-specific is hardcoded in the
 platform, and nothing platform-specific is compiled into the vertical.
@@ -190,7 +190,7 @@ migrations *at all*: schema changes edit `init.sql` and re-run
 |---|---|---|
 | Apps → service | `/proxy/hotel8-{svc}/v1/…` (BFF) | bearer delegated by BFF; Shield-gated |
 | CLI/SDK → service | `https://hotel8-{svc}.{env}.{org}.{domain}` + `hotel8::{svc}::client` | M2M (cert-bound) or user token |
-| Dash → service | `/proxy/hotel8-{svc}/v1/admin/ui/{page}` + `/v1/admin/{resource}` | RFW pages + data/submit aliases (`hotel8:pms` carries 14 pages) |
+| Dash → service | `/proxy/hotel8-{svc}/v1/admin/ui/{page}` + `/v1/admin/{resource}` | SDUI pages + data/submit aliases (`hotel8:pms` carries 14 pages) |
 | Service → service | typed clients from `crates/{svc}/client` | see "Service access decision order" below |
 
 Event families (all `vertical:service:resource:operation` with colons):
