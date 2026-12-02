@@ -3,13 +3,12 @@
 > Secure Post-Quantum-Safe Hospitality Platform That Heals and Scales Itself.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://hotel8.dev/docs/services/listing)
 [![Website](https://img.shields.io/badge/website-hotel8.dev-1a73e8.svg)](https://hotel8.dev)
 
 ## 1. Summary
 
-hotel8 is the hospitality vertical on the Sentin8 platform: six Rust services
+hotel8 is the hospitality vertical on the Sentin8 platform: six services
 (PMS, POS, Upsell, Distrib, Meta, Loyalty) that together run a hotel - the
 property system of record, food-and-beverage point of sale, offer engine,
 channel distribution, metasearch connectivity, and the loyalty program - and
@@ -146,7 +145,7 @@ make start / stop / status           # captain-managed fleet lifecycle
 make upgrade-instance KEY=<ip:port>  # rolling zero-downtime swap
 ```
 
-Rust compiles only via `make build-rust` (AGENTS.md); service restarts only
+Code compiles only via `make build-rust` (AGENTS.md); service restarts only
 via the captain wrappers. See `DESIGN.md` §9 for the test strategy and
 `e2e-ts/README.md` for the browser suites.
 
@@ -154,8 +153,8 @@ via the captain wrappers. See `DESIGN.md` §9 for the test strategy and
 
 hotel8 depends on **sentin8** via relative path dependencies through the
 namespace facade (`sdk/rust/hotel8` → `sentin8 = "0.1"` with the `.cargo`
-patch shim). hotel8 does not depend on bank8, bill8, or health8 at the Rust
-level - settlement rides Bill8 service HTTP APIs (M2M), never a code dep.
+patch shim). hotel8 does not depend on bank8, bill8, or health8 at the code
+dependency level - settlement rides Bill8 service HTTP APIs (M2M), never a code dep.
 
 ## 8. Documentation Map
 
@@ -166,7 +165,7 @@ level - settlement rides Bill8 service HTTP APIs (M2M), never a code dep.
 | One service's business requirements | `services/{svc}/BUSINESS.md` |
 | One service's wire-level design | `services/{svc}/DESIGN.md` |
 | One app's business requirements / design | `apps/{app}/BUSINESS.md` / `DESIGN.md` |
-| Cross-service contracts (Rust) | `crates/{svc}/contracts`, `crates/{svc}/client` |
+| Cross-service contracts | `crates/{svc}/contracts`, `crates/{svc}/client` |
 | Documentation rules | `documents.md`, `AGENTS.md` |
 
 ---
