@@ -1,6 +1,6 @@
 # hotel8 - Business Requirements & Functionality
 
-> Secure Post-Quantum-Safe Hospitality Platform That Heals and Scales Itself.
+> Autonomous, Quantum-Safe, Ultra-Low-Latency Hospitality Operations
 
 > Audience: product owners, business analysts, and anyone evaluating what the
 > hotel8 vertical **does for the business**. For architecture read

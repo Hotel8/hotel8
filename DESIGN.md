@@ -1,6 +1,6 @@
 # hotel8 - Vertical Detailed Design
 
-> Secure Post-Quantum-Safe Hospitality Platform That Heals and Scales Itself.
+> Autonomous, Quantum-Safe, Ultra-Low-Latency Hospitality Operations
 
 > Wire-level and architectural design of the whole hotel8 vertical. Per-service
 > detail lives in `services/{svc}/DESIGN.md`; per-app detail in
