@@ -174,7 +174,7 @@ dependency level - settlement rides Bill8 service HTTP APIs (M2M), never a code 
 
 ## Website
 
-The public website at **hotel8.dev** lives in the sibling
+The public website at **[hotel8.dev](https://hotel8.dev)** lives in the sibling
 `hotel8-site` repo - Docusaurus v3 on `@sentin8/site-engine`, with
 product/app/SDK pages and a Reference section harvested at build time
 from these repositories (program design:
