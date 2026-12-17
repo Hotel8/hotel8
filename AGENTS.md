@@ -11,7 +11,7 @@
 - Domain unit: **vertical**. GitHub org: `Hotel8`.
 - Group version: `VERSION` = `1.0.0` (group `CHANGELOG.md` carried).
 - Platform facade: `sentin8` git tag `sdk-v1.0.6`. Group facade: `hotel8-sdk`,
-  current tag `hotel8-v1.0.1`.
+  current tag `hotel8-v1.0.2`.
 - Registry: `catalog.json` (group root).
 
 ## Repository map
@@ -29,7 +29,7 @@
   `test-openapi`, `clean`, `enroll`, `status`, `start`, `stop`.
 - Compile only via make targets; stamped builds; no direct `cargo` calls.
 - Dependencies: `sentin8` git tag `sdk-v1.0.6`, `hotel8` git tag
-  `hotel8-v1.0.1` - tags only, no path deps, no `[patch]` overrides.
+  `hotel8-v1.0.2` - tags only, no path deps, no `[patch]` overrides.
 - Per-service PostgreSQL role (`hotel8_{service}_service`, database
   `hotel8`), `bypass_rls: false`.
 
