@@ -88,7 +88,7 @@ status: ## Per-repo HEADs
 # this group's instances (the captain and the platform stay up).
 SERVICE_TYPES := $(patsubst %,hotel8:%,$(SERVICES))
 PLATFORM_BASE := sentin8:acme,sentin8:auth,sentin8:proxy,sentin8:bus,sentin8:sys,sentin8:bff,sentin8:web
-GROUP_SCOPE := $(PLATFORM_BASE),$(SERVICE_TYPES)
+GROUP_SCOPE := $(PLATFORM_BASE),$(subst $(SPACE),$(COMMA),$(SERVICE_TYPES))
 
 # Tree anchors (RS §4.5.1 discipline): the sibling sentin8-cli, the root
 # .env, ONE absolute tree run dir, and the binary-prefix chain covering
@@ -101,6 +101,7 @@ BINARY_DIR = $(if $(RELEASE),release,debug)
 CLI_BIN := $(firstword $(wildcard $(CLI_DIR)/target/$(BINARY_DIR)/sentin8-cli))
 CLI_RUN = $(if $(CLI_BIN),$(CLI_BIN),cargo run --quiet --manifest-path $(CLI_DIR)/Cargo.toml --bin sentin8-cli --)
 SPACE := $(empty) $(empty)
+COMMA := ,
 
 define group_rundir
 export SENTIN8_RUN_DIR="$(TREE_ROOT)/.run"; \
@@ -126,7 +127,7 @@ if [ "$$INFRA_UP" != "yes" ]; then \
 	fi; \
 	if $(CLI_RUN) captain services --no-infra >/dev/null 2>&1; then \
 		echo "→ captain up — starting hotel8 via API (idempotent): $(SERVICE_TYPES)"; \
-		$(CLI_RUN) captain start $(SERVICE_TYPES); \
+		$(CLI_RUN) captain start $(subst $(SPACE),$(COMMA),$(SERVICE_TYPES)); \
 	else \
 		echo "→ captain down — scoped boot (platform base + hotel8, STARTSCOPE-1)"; \
 		export SENTIN8_SERVICES="$(GROUP_SCOPE)"; \
